@@ -53,9 +53,10 @@ export default function Chat() {
       .then(({ items, hasMore: more }) => {
         setMessages(items);
         setHasMore(more);
-        requestAnimationFrame(() => {
-          if (scroller.current) scroller.current.scrollTop = scroller.current.scrollHeight;
-        });
+        setTimeout(() => {
+          const node = scroller.current;
+          if (node) node.scrollTop = node.scrollHeight;
+        }, 60);
       })
       .catch(() => setMessages([]));
   }, []);
@@ -217,10 +218,6 @@ export default function Chat() {
           <h1>{t('chat.title')}</h1>
           <p className="muted">{t('chat.subtitle')}</p>
         </div>
-        <span className={`pill pill--${connected ? 'live' : 'warn'}`}>
-          <span className="pill__dot" />
-          {connected ? t('common.connected') : t('common.reconnecting')}
-        </span>
       </header>
 
       <div className="chat">
