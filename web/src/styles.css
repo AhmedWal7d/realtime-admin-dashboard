@@ -1304,6 +1304,7 @@ a {
 
   .sidebar {
     position: fixed;
+    top: auto;
     inset-block-end: 0;
     inset-inline: 0;
     width: 100%;
