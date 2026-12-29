@@ -21,6 +21,7 @@ export default function Chat() {
   const [typingUsers, setTypingUsers] = useState({});
   const [pendingDelete, setPendingDelete] = useState(null);
   const [notice, setNotice] = useState('');
+  const [showPeople, setShowPeople] = useState(false);
 
   const activeSlug = slug || channels?.[0]?.slug || null;
   const activeSlugRef = useRef(activeSlug);
@@ -249,7 +250,17 @@ export default function Chat() {
               <h2>#{activeChannel?.name || activeSlug}</h2>
               <p className="muted">{activeChannel?.topic}</p>
             </div>
-            <span className="muted mono">{messages ? messages.length : 0}</span>
+            <div className="chat__head-actions">
+              <span className="muted mono">{messages ? messages.length : 0}</span>
+              <button
+                type="button"
+                className="icon-btn chat__people-toggle"
+                onClick={() => setShowPeople((open) => !open)}
+                title={t('chat.onlineIn')}
+              >
+                <Icon name="users" size={16} />
+              </button>
+            </div>
           </div>
 
           <div className="chat__scroll" ref={scroller}>
@@ -359,7 +370,15 @@ export default function Chat() {
           </form>
         </section>
 
-        <aside className="chat__people">
+        <aside className={`chat__people${showPeople ? ' is-open' : ''}`}>
+          <button
+            type="button"
+            className="icon-btn chat__people-close"
+            onClick={() => setShowPeople(false)}
+            title={t('chat.cancel')}
+          >
+            <Icon name="close" size={16} />
+          </button>
           <p className="chat__label">{t('chat.onlineIn')}</p>
           <ul>
             {onlineMembers.map((member) => (
