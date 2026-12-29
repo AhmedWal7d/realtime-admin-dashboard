@@ -87,7 +87,8 @@ a {
 
 .shell {
   display: flex;
-  min-height: 100vh;
+  height: 100vh;
+  overflow: hidden;
 }
 
 .sidebar {
@@ -239,7 +240,9 @@ a {
 .main {
   flex: 1;
   min-width: 0;
-  padding: 18px 26px 26px;
+  height: 100vh;
+  overflow: hidden;
+  padding: 18px 26px 22px;
   display: flex;
   flex-direction: column;
 }
@@ -267,6 +270,9 @@ a {
   flex-direction: column;
   gap: 18px;
   padding-top: 6px;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
 }
 
 .page__head {
@@ -781,6 +787,7 @@ a {
 .page--chat {
   flex: 1;
   min-height: 0;
+  overflow: hidden;
 }
 
 .chat {
@@ -789,7 +796,6 @@ a {
   gap: 12px;
   flex: 1;
   min-height: 0;
-  height: calc(100vh - 150px);
 }
 
 .chat__channels,

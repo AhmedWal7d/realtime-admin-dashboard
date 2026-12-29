@@ -80,7 +80,6 @@ export default function Login({ onSignedIn }) {
             <span className="demo-enter__ar" dir="rtl">دخول كتجربة</span>
             <small>Enter the demo dashboard</small>
           </button>
-          <p className="demo-enter__note">{t('auth.demoNote')}</p>
 
           <label className="field">
             <span>{t('auth.email')}</span>
