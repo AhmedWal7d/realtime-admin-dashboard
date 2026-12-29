@@ -188,6 +188,51 @@ export default function Members() {
           </table>
         )}
 
+        {data && data.items.length > 0 ? (
+          <ul className="member-cards">
+            {data.items.map((member) => {
+              const isOnline = member.online || online.has(member.id);
+              return (
+                <li className="member-card" key={member.id}>
+                  <div className="member-card__top">
+                    <Avatar name={member.name} color={member.color} size={36} online={isOnline} />
+                    <div className="member-card__id">
+                      <strong>{member.name}</strong>
+                      <small className="muted" dir="ltr">{member.email}</small>
+                    </div>
+                    {member.muted ? (
+                      <span className="status status--muted">{t('members.status.muted')}</span>
+                    ) : isOnline ? (
+                      <span className="status status--online">{t('members.status.online')}</span>
+                    ) : (
+                      <span className="status">{t('members.status.offline')}</span>
+                    )}
+                  </div>
+                  <div className="member-card__meta">
+                    <span className={`tag${member.role === 'admin' ? ' tag--admin' : ''}`}>
+                      {t(`auth.role.${member.role}`)}
+                    </span>
+                    <span className="muted">{member.jobTitle}</span>
+                    <span className="muted mono">
+                      {member.messageCount} {t('overview.messages')}
+                    </span>
+                  </div>
+                  {isAdmin && member.id !== me?.id ? (
+                    <button
+                      type="button"
+                      className="btn btn--tiny member-card__action"
+                      disabled={busyId === member.id}
+                      onClick={() => toggleMute(member)}
+                    >
+                      {member.muted ? t('members.unmute') : t('members.mute')}
+                    </button>
+                  ) : null}
+                </li>
+              );
+            })}
+          </ul>
+        ) : null}
+
         {data ? (
           <footer className="table-foot">
             <span className="muted">{t('members.showing', { from, to, total: data.total })}</span>
