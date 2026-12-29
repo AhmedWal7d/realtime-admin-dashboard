@@ -16,6 +16,18 @@ export default function Login({ onSignedIn }) {
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
 
+  async function enterDemo() {
+    setBusy(true);
+    setError('');
+    try {
+      const { token, user } = await api.login('omar@rased.app', DEMO_PASSWORD);
+      onSignedIn(token, user);
+    } catch {
+      setError(t('auth.error'));
+      setBusy(false);
+    }
+  }
+
   async function submit(event) {
     event.preventDefault();
     setBusy(true);
@@ -63,6 +75,12 @@ export default function Login({ onSignedIn }) {
         <form className="auth__form" onSubmit={submit}>
           <h2>{t('auth.title')}</h2>
           <p className="muted">{t('auth.subtitle')}</p>
+
+          <button type="button" className="btn btn--primary btn--wide demo-enter" onClick={enterDemo} disabled={busy}>
+            <span className="demo-enter__ar" dir="rtl">دخول كتجربة</span>
+            <small>Enter the demo dashboard</small>
+          </button>
+          <p className="demo-enter__note">{t('auth.demoNote')}</p>
 
           <label className="field">
             <span>{t('auth.email')}</span>

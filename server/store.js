@@ -8,6 +8,7 @@ const mapUser = (row) => ({
   jobTitle: row.job_title,
   color: row.color,
   muted: !!row.muted,
+  isDemo: !!row.is_demo,
   lastSeenAt: row.last_seen_at,
 });
 

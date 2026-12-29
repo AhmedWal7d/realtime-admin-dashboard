@@ -1294,3 +1294,39 @@ a {
     display: none;
   }
 }
+
+/* ---------- demo entry ---------- */
+
+.demo-enter {
+  flex-direction: column;
+  gap: 1px;
+  padding: 10px 12px;
+  margin-top: 2px;
+}
+
+.demo-enter__ar {
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: 0;
+}
+
+.demo-enter small {
+  font-size: 11px;
+  opacity: 0.85;
+  font-weight: 400;
+}
+
+.demo-enter__note {
+  font-size: 11.5px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.tag--demo {
+  margin-inline-start: 6px;
+  background: #f3efe6;
+  border-color: #e6ddc9;
+  color: #7a5f2a;
+  font-size: 10px;
+  padding: 0 6px;
+}

@@ -104,7 +104,7 @@ export default function Members() {
           <span>{t('members.status')}</span>
           <select value={filters.status} onChange={(e) => setFilters({ ...filters, status: e.target.value })}>
             <option value="">{t('members.all')}</option>
-            <option value="active">{t('members.status.online')}</option>
+            <option value="active">{t('members.status.active')}</option>
             <option value="muted">{t('members.status.muted')}</option>
           </select>
         </label>

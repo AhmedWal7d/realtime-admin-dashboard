@@ -8,6 +8,7 @@ import { Server } from 'socket.io';
 import { api } from './api.js';
 import { seedIfEmpty } from './db.js';
 import { registerSockets } from './socket.js';
+import { startDemoPeer } from './demoPeer.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = join(__dirname, '..', 'public');
@@ -39,4 +40,5 @@ registerSockets(io);
 
 server.listen(PORT, () => {
   console.log(`[rased] listening on http://localhost:${PORT}`);
+  startDemoPeer(PORT);
 });

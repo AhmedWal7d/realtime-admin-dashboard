@@ -372,6 +372,7 @@ export default function Chat() {
                   <strong>
                     {member.name}
                     {member.id === me.id ? <span className="muted"> · {t('chat.you')}</span> : null}
+                    {member.isDemo ? <span className="tag tag--demo">{t('chat.demoTag')}</span> : null}
                   </strong>
                   <small className="muted">{member.jobTitle}</small>
                 </div>
@@ -384,6 +385,7 @@ export default function Chat() {
             ))}
           </ul>
           {onlineMembers.length <= 1 ? <p className="muted chat__empty-people">{t('chat.noOnline')}</p> : null}
+          {members.some((m) => m.isDemo) ? <p className="muted chat__empty-people">{t('chat.demoPeer')}</p> : null}
         </aside>
       </div>
     </div>

@@ -20,6 +20,7 @@ db.exec(`
     job_title TEXT NOT NULL DEFAULT '',
     color TEXT NOT NULL DEFAULT '#3F6B57',
     muted INTEGER NOT NULL DEFAULT 0,
+    is_demo INTEGER NOT NULL DEFAULT 0,
     created_at TEXT NOT NULL,
     last_seen_at TEXT
   );
@@ -53,13 +54,19 @@ db.exec(`
   );
 `);
 
+// Older databases created before the demo flag existed still need the column.
+const userColumns = db.prepare('PRAGMA table_info(users)').all().map((c) => c.name);
+if (!userColumns.includes('is_demo')) {
+  db.exec('ALTER TABLE users ADD COLUMN is_demo INTEGER NOT NULL DEFAULT 0');
+}
+
 const iso = (msAgo) => new Date(Date.now() - msAgo).toISOString();
 const HOUR = 3600 * 1000;
 const MIN = 60 * 1000;
 
 const PEOPLE = [
   { name: 'Omar Hany', email: 'omar@rased.app', role: 'admin', job: 'Support lead', color: '#2F5D50' },
-  { name: 'Salma Adel', email: 'salma@rased.app', role: 'agent', job: 'Tier 2 support', color: '#7A4E2D' },
+  { name: 'Salma Adel', email: 'salma@rased.app', role: 'agent', job: 'Tier 2 support', color: '#7A4E2D', demo: 1 },
   { name: 'Youssef Kamal', email: 'youssef@rased.app', role: 'agent', job: 'Billing support', color: '#3E4F7A' },
   { name: 'Nour Hassan', email: 'nour@rased.app', role: 'agent', job: 'Tier 1 support', color: '#6B4A63' },
   { name: 'Maha Fathy', email: 'maha@rased.app', role: 'agent', job: 'Onboarding', color: '#5B6338' },
@@ -109,10 +116,13 @@ export function seedIfEmpty() {
 
   const passwordHash = bcrypt.hashSync(process.env.DEMO_PASSWORD || 'rased2026', 10);
   const insertUser = db.prepare(
-    'INSERT INTO users (name, email, password_hash, role, job_title, color, created_at, last_seen_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
+    'INSERT INTO users (name, email, password_hash, role, job_title, color, is_demo, created_at, last_seen_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)'
   );
   const ids = PEOPLE.map((p, i) =>
-    insertUser.run(p.name, p.email, passwordHash, p.role, p.job, p.color, iso(60 * 24 * HOUR), iso((3 + i) * HOUR)).lastInsertRowid
+    insertUser.run(
+      p.name, p.email, passwordHash, p.role, p.job, p.color, p.demo || 0,
+      iso(60 * 24 * HOUR), iso((3 + i) * HOUR)
+    ).lastInsertRowid
   );
 
   const insertChannel = db.prepare('INSERT INTO channels (slug, name, topic, created_at) VALUES (?, ?, ?, ?)');
